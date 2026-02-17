@@ -101,6 +101,23 @@ function App() {
             ))}
           </div>
         </div>
+        {/* FOOTER SECTION */}
+      <footer className="w-full max-w-4xl mt-12 py-6 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+        {/* <p>© 2026 QuizMaster. All rights reserved.</p> */}
+        <p></p>
+        
+        <p className="mt-2 md:mt-0">
+          Made with ❤️ by {" "}
+          <a 
+            href="https://www.linkedin.com/in/pritam-kundu-53166517a/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-blue-400 hover:text-blue-300 font-medium transition-colors duration-200 border-b border-transparent hover:border-blue-300"
+          >
+            PK
+          </a>
+        </p>
+      </footer>
       </div>
     );
   }
