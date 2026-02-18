@@ -3,6 +3,9 @@ import { set1 } from './set1';
 import { set10 } from './set10';
 import { set11 } from './set11';
 import { set12 } from './set12';
+import { set13 } from './set13';
+import { set14 } from './set14';
+import { set15 } from './set15';
 import { set2 } from "./set2";
 import { set3 } from "./set3";
 import { set4 } from './set4';
@@ -32,4 +35,7 @@ export const groupC = {
   "Set 10": set10,
   "Set 11": set11,
   "Set 12": set12,
+  "Set 13": set13,
+  "Set 14": set14,
+  "Set 15": set15,
 };
