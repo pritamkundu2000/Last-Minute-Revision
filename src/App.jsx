@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 // UPDATE THE IMPORT PATH:
-import { quizData, specialSet } from "./questions/index"; 
+import { groupC, specialSet } from "./questions/index"; 
 
 function App() {
   const [currentSet, setCurrentSet] = useState(null); 
@@ -8,7 +8,7 @@ function App() {
   const [score, setScore] = useState(0);
   const [showScore, setShowScore] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
-  const allData = { ...quizData, ...specialSet };
+  const allData = { ...groupC, ...specialSet };
   
   // Helper to get current questions array based on selection
   // const questions = currentSet ? quizData[currentSet] : [];
@@ -44,6 +44,11 @@ function App() {
     setSelectedOption(null);
     setShowScore(false);
     setScore(0);
+  };
+
+  // Force finish the quiz at current state
+  const handleFinishQuiz = () => {
+    setShowScore(true);
   };
 
   // --- RENDER: LANDING PAGE ---
@@ -88,9 +93,9 @@ function App() {
 
         {/* Standard Sets Section (3 in a Row) */}
         <div className="w-full max-w-4xl">
-          <h2 className="text-sm uppercase tracking-widest text-gray-500 mb-3 ml-1">Topic Libraries</h2>
+          <h2 className="text-sm uppercase tracking-widest text-gray-500 mb-3 ml-1">WBSSC Group C</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {Object.keys(quizData).map((setKey) => (
+            {Object.keys(groupC).map((setKey) => (
               <button
                 key={setKey}
                 onClick={() => handleSetSelection(setKey, false)}
@@ -162,12 +167,21 @@ function App() {
             </span>
             <span className="text-gray-400 text-lg">/{questions.length}</span>
           </div>
-          <button 
-            onClick={handleBackToMenu}
-            className="text-xs text-gray-500 hover:text-white underline"
-          >
-            Exit
-          </button>
+          <div className="flex space-x-4">
+            {/* New Finish Button */}
+            <button 
+              onClick={handleFinishQuiz}
+              className="text-sm font-bold text-yellow-500 hover:text-yellow-400 transition-colors uppercase tracking-wider cursor-pointer"
+            >
+              Finish
+            </button>
+            <button 
+              onClick={handleBackToMenu}
+              className="text-sm text-gray-500 hover:text-white transition-colors cursor-pointer"
+            >
+              Exit
+            </button>
+          </div>
         </div>
 
         {/* Question Text */}
@@ -183,7 +197,7 @@ function App() {
             const isUserWrong = isSelected && !isCorrectAnswer;
             
             // Logic for colors
-            let buttonStyle = "bg-gray-700 border-gray-600 text-white";
+            let buttonStyle = "bg-gray-700 border-gray-600 text-white cursor-pointer";
 
             if (selectedOption) {
               // If ANY option is selected, we freeze the state
